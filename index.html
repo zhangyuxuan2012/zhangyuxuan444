@@ -184,7 +184,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
 <div id="ui"><div class="panel" id="uiPanel"></div></div>
 <div id="lobby">
   <div class="lb-inner" id="lbHome">
-    <div class="lb-title">迷城突围<span>IRON CORRIDOR / EXTRACTION OPS · V29</span></div>
+    <div class="lb-title">迷城突围<span>IRON CORRIDOR / EXTRACTION OPS · V34</span></div>
     <div class="lb-gold">
       <span class="gold-pill">GOLD <b id="lbGold">0</b></span>
       <button class="btn" id="btn-ach">成就</button>
@@ -201,8 +201,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
     </div>
     <div class="lb-stats" id="lbStats"></div>
     <div class="lb-hint">
-      先在上方选难度，再选作战类型 · ⌨ WASD/方向键机动 · 鼠标瞄准 · <b>Q/滚轮 换武器</b> · <b>R 战术雷达</b> · F 战术飞行 · P 暂停<br>
-      📱 左摇杆机动 · 右半屏瞄准 · 右下 <b>FIRE 键按住开火</b> · 目标：抵达<b>撤离停机坪</b>坚守登机
+      先在上方选难度，再选作战类型 · ⌨ WASD/方向键机动 · 鼠标瞄准(松手即停,不回正) · <b>Q/滚轮 换武器</b> · <b>R 战术雷达</b> · F 战术飞行(每局1次·不扣血) · P 暂停<br>
+      📱 <b>右半屏任意位置按住滑动 = 转炮塔</b>(滑向哪炮口指哪;从FIRE键上起手拖动=边开火边转) · 左半屏按住拖动=机动 · 武器/飞行/雷达键改为<b>轻点</b>触发 · 目标:抵达<b>撤离停机坪</b>坚守登机
     </div>
     <div class="lb-modes">
       <button class="mode-btn" id="m-endless"><span class="tt">撤离行动</span><span class="dd">EXTRACT<br>随机战场 · 寻点撤离</span></button>
@@ -247,14 +247,21 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
         <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
           <button class="btn fx-btn" id="vis-full">丰富</button><button class="btn fx-btn" id="vis-std">标准</button><button class="btn fx-btn" id="vis-min">极简</button>
         </div>
-        <div class="set-note">标准:仅警戒中敌人显示视野锥 · 极简:全关,只留核心信息 · 丰富:全部特效</div>
+        <div class="set-note">标准档即显示所有敌人视野锥(巡逻蓝·循迹青·搜索金·追击红) · 极简:全关只留核心 · 丰富:更高采样与全部特效</div>
       </div>
       <div class="set-item">
-        <div class="set-row"><span>引擎轰鸣(持续低音)</span><b id="vEng">关</b></div>
+        <div class="set-row"><span>警示/提示音效</span><b id="vASnd">开</b></div>
+        <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
+          <button class="btn fx-btn" id="asnd-off">关</button><button class="btn fx-btn" id="asnd-on">开</button>
+        </div>
+        <div class="set-note">被发现警报/呼叫支援/敌情升级/BOSS咆哮/低血心跳/嗅探音/撤离坚守全程背景警笛</div>
+      </div>
+      <div class="set-item">
+        <div class="set-row"><span>引擎/桨叶循环音</span><b id="vEng">开</b></div>
         <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
           <button class="btn fx-btn" id="eng-off">关</button><button class="btn fx-btn" id="eng-on">开</button>
         </div>
-        <div class="set-note">默认关闭以保持音场干净;开启后有低沉引擎随速度变化</div>
+        <div class="set-note">坦克行进时低沉引擎随速度变化 · 直升机飞行时桨叶循环声</div>
       </div>
       <div class="set-item">
         <div class="set-row"><span>特效质量</span><b id="vFx">自动</b></div>
@@ -264,16 +271,18 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
         <div class="set-note" id="vSpec"></div>
       </div>
       <div class="set-item">
-        <div class="set-row"><span>瞄准摇杆同时开火</span><b id="vAimFire">关</b></div>
+        <div class="set-row"><span>瞄准滑动同时开火</span><b id="vAimFire">开</b></div>
         <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
           <button class="btn fx-btn" id="aimfire-off">关</button><button class="btn fx-btn" id="aimfire-on">开</button>
         </div>
+        <div class="set-note">默认开:右半屏按住滑动时边转炮塔边射击。关闭后仅 FIRE 键开火(但按住FIRE拖出仍可边射边瞄)</div>
       </div>
       <div class="set-item">
-        <div class="set-row"><span>瞄准辅助吸附</span><b id="vAA">开</b></div>
+        <div class="set-row"><span>瞄准辅助吸附</span><b id="vAA">关</b></div>
         <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
           <button class="btn fx-btn" id="aa-off">关</button><button class="btn fx-btn" id="aa-on">开</button>
         </div>
+        <div class="set-note">已彻底移除吸附:炮塔只听你的输入,开火/松手都不会回正。此开关仅保留兼容,无任何吸附效果</div>
       </div>
       <div class="set-sec">敌军刷新 · 强化已生效（频率x2.5 / 上限+5）</div>
       <div class="set-item">
@@ -299,26 +308,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
         <input type="range" id="sScent" min="15" max="120" step="5" value="55">
         <div class="set-note">标准难度:敌人循印记追踪。困难难度:全域感知,印记仅供回看路线</div>
       </div>
-      <div class="set-item">
-        <div class="set-row"><span>战术飞行费用</span><b id="vHeli">1.5❤</b></div>
-        <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
-          <button class="btn fx-btn" data-hc="0.5">0.5</button><button class="btn fx-btn" data-hc="1">1.0</button><button class="btn fx-btn" data-hc="1.5">1.5</button><button class="btn fx-btn" data-hc="2">2.0</button>
-        </div>
-        <div class="set-note">猎豹坦克额外 -0.5❤ 且 +3 秒 · 飞行时不留印记</div>
-      </div>
       <div class="set-item"><div class="set-row"><span>补给蓄力</span><b id="vSupply">2.0秒</b></div><input type="range" id="sSupply" min="0.5" max="5" step="0.5" value="2"></div>
       <div class="set-item"><div class="set-row"><span>撤离坚守</span><b id="vEvac">10秒</b></div><input type="range" id="sEvac" min="5" max="20" step="1" value="10"><div class="set-note">登机前需在停机坪坚守的时长</div></div>
-      <div class="set-sec">地图种子 / 声音</div>
+      <div class="set-sec">地图种子</div>
       <div class="set-item">
         <div class="set-row"><span>地图种子</span><b id="vSeed">随机</b></div>
         <div class="set-actions" style="justify-content:center;margin-top:8px">
           <button class="btn" id="btnSaveSeed">保存当前种子</button><button class="btn" id="btnClearSeed">恢复随机</button>
-        </div>
-      </div>
-      <div class="set-item">
-        <div class="set-row"><span>静音启动</span><b id="vMute">关</b></div>
-        <div class="set-actions" style="justify-content:flex-start;margin-top:8px">
-          <button class="btn fx-btn" id="mute-off">关</button><button class="btn fx-btn" id="mute-on">开</button>
         </div>
       </div>
       <div class="set-actions"><button class="btn" id="setReset">恢复默认</button></div>
@@ -437,8 +433,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;bac
 <script>
 'use strict';
 /* =====================================================================
- * 迷城突围 · IRON CORRIDOR V29
- *  视角/瞄准修复: 全窗口鼠标跟踪+钳制 / 炮塔提速 / 缩放相机错位修正
+ * 迷城突围 · IRON CORRIDOR V34
+ *  触控系统重写(唯一改动重点):
+ *   1 整屏触摸: 游戏触摸从"仅画布内"扩展到整块屏幕(黑边/边缘同样有效)
+ *   2 右半屏任意滑动=转炮塔: 任何位置起手均可,包括从FIRE/武器/飞行/雷达
+ *     键上起手——拖动即转炮塔(从FIRE键起手则边开火边转);
+ *     武器/飞行/雷达按钮改为"轻点松手"触发,不再与瞄准滑动冲突
+ *   3 自愈: 每次新触摸自动清理已失效的残留摇杆/按键
+ *     (修复:瞄准杆一旦卡死,炮塔便永远无法转向)
+ *  其余与V33一致: 视野锥全开/警示音/引擎桨叶循环/撤离警笛/炮塔不回正
  *  本项目由张雨轩和AI团队开发，仅供学习参考
  * =================================================================== */
 if(!Math.imul){
@@ -505,7 +508,7 @@ var TANK_DEFS=[
   {id:'medium',icon:'▥',name:'中型坦克',desc:'均衡强化:全属性上乘,弹药库50',price:120,
    speed:235,hpCap:6,dmg:1.2,cd:0.34,bounce:5,bspd:430,bR:7,ammoMax:50,ammoGain:12,healKill:5,scale:1.02,perk:'veteran',perkTxt:'连杀5次即回1血'},
   {id:'cheetah',icon:'◁',name:'猎豹坦克',desc:'极速300全场最快,伤害略低',price:40,
-   speed:300,hpCap:4,dmg:0.8,cd:0.30,bounce:4,bspd:450,bR:6,ammoMax:40,ammoGain:10,healKill:12,scale:0.96,perk:'pilot',perkTxt:'战术飞行-0.5❤且+3秒'},
+   speed:300,hpCap:4,dmg:0.8,cd:0.30,bounce:4,bspd:450,bR:6,ammoMax:40,ammoGain:10,healKill:12,scale:0.96,perk:'pilot',perkTxt:'战术飞行时长+3秒'},
   {id:'bastion',icon:'▦',name:'堡垒坦克',desc:'重甲8血,装填偏慢',price:80,
    speed:190,hpCap:8,dmg:1.0,cd:0.42,bounce:4,bspd:400,bR:7,ammoMax:40,ammoGain:10,healKill:8,scale:1.08,perk:'armor',perkTxt:'受击25%概率免疫'},
   {id:'arty',icon:'◉',name:'火炮坦克',desc:'单发3伤(小兵/炮手一发秒),炮弹自带爆炸AOE;装填1.15s·不跳弹·仅16发',price:150,
@@ -514,7 +517,7 @@ var TANK_DEFS=[
    speed:195,hpCap:6,dmg:2.0,cd:0.50,bounce:5,bspd:480,bR:9,ammoMax:36,ammoGain:9,healKill:10,scale:1.05,perk:'heavyKb',perkTxt:'击退效果x1.6'}
 ];
 var HELI_DEFS=[
-  {id:'scout',icon:'◇',name:'侦察直升机',desc:'基础撤离载具',price:0,fuel:10,speed:300,cdMul:1,scale:1},
+  {id:'scout',icon:'◇',name:'侦察直升机',desc:'基础撤离载具(每局1次,不扣血)',price:0,fuel:10,speed:300,cdMul:1,scale:1},
   {id:'gunship',icon:'◈',name:'武装直升机',desc:'空中装填减半',price:100,fuel:10,speed:320,cdMul:0.55,scale:1.02},
   {id:'mammoth',icon:'⬟',name:'猛犸直升机',desc:'巨型油箱',price:160,fuel:15,speed:290,cdMul:1,scale:1.16}
 ];
@@ -542,10 +545,10 @@ var MISSION_POOL=[
 ];
 var TUT=[
   {t:'机动:WASD/方向键 · 车头会转向行进方向,侧向输入时减速(泥沼中转向更沉)',n:300},
-  {t:'瞄准射击:移动鼠标或推右摇杆,FIRE键开火3发(会跳弹!)',n:3},
-  {t:'歼灭1个目标(注意视野扇形; 轻型坦克也带速射小炮)',n:1},
+  {t:'瞄准射击:右半屏任意处按住并滑动,炮塔指向滑动方向(默认边瞄边射);按住FIRE键开火3发(会跳弹!) · 炮塔松手即停',n:3},
+  {t:'歼灭1个目标(注意视野扇形:巡逻蓝·循迹青·搜索金·追击红; 轻型坦克也带速射小炮)',n:1},
   {t:'🟨 驶入泥沼会减速,但敌方视野无法穿透 · 坚持8秒',n:8},
-  {t:'Q/滚轮换武器 · R战术雷达 · F战术飞行(不留印记) · 军备库有7种特性坦克',n:8},
+  {t:'Q/滚轮换武器 · R战术雷达 · F战术飞行(每局1次·不扣血) · 军备库有7种特性坦克',n:8},
   {t:'📦 空投箱定期落地,打爆有金币与增益 · ⚠ 被发现会呼叫支援',n:8},
   {t:'最终目标:抵达 🚁 撤离停机坪,坚守10秒登机撤离(会触发警报!)',n:10}
 ];
@@ -594,26 +597,33 @@ career.runs=num(career.runs,0); career.kills=num(career.kills,0);
 career.extractions=num(career.extractions,0); career.bossKills=num(career.bossKills,0);
 var achievements=loadLS('imb_ach',{});
 if(typeof achievements!=='object'||!achievements){ achievements={}; }
-var SET_DEF={regionRate:52,regionCap:30,fx:'auto',vis:'std',engineOn:false,heliCost:1.5,supplyCh:2,diff:1,evacTime:10,scentLife:CONFIG.SCENT_DEF,muteStart:false,aimFire:false,aimAssist:true,seedSave:null};
+var SET_DEF={regionRate:52,regionCap:30,fx:'auto',vis:'std',engineOn:true,supplyCh:2,diff:1,evacTime:10,scentLife:CONFIG.SCENT_DEF,alertSnd:true,aimFire:true,aimAssist:false,seedSave:null};
 var settings=loadLS('imb_set',null);
 if(typeof settings!=='object'||!settings){ settings={}; }
 (function(){
-  var fix=false, r=[0.5,1,1.5,2], d=[1,5];
+  var fix=false, d=[1,5];
   if(num(settings.regionRate,-1)!==settings.regionRate||settings.regionRate<12||settings.regionRate>120){ settings.regionRate=SET_DEF.regionRate; fix=true; }
   if(num(settings.regionCap,-1)!==settings.regionCap||settings.regionCap<3||settings.regionCap>30){ settings.regionCap=SET_DEF.regionCap; fix=true; }
   if(settings.fx!=='auto'&&settings.fx!=='high'&&settings.fx!=='low'){ settings.fx='auto'; fix=true; }
   if(settings.vis!=='full'&&settings.vis!=='std'&&settings.vis!=='min'){ settings.vis='std'; fix=true; }
-  if(typeof settings.engineOn!=='boolean'){ settings.engineOn=false; fix=true; }
-  if(r.indexOf(settings.heliCost)<0){ settings.heliCost=SET_DEF.heliCost; fix=true; }
+  if(typeof settings.engineOn!=='boolean'){ settings.engineOn=true; fix=true; }
   if(typeof settings.supplyCh!=='number'||!isFinite(settings.supplyCh)||settings.supplyCh<0.5||settings.supplyCh>5){ settings.supplyCh=2; fix=true; }
   if(typeof settings.scentLife!=='number'||!isFinite(settings.scentLife)||settings.scentLife<15||settings.scentLife>120){ settings.scentLife=CONFIG.SCENT_DEF; fix=true; }
   if(settings.diff===0.8||settings.diff===2){ settings.diff=1; fix=true; }
   else if(d.indexOf(settings.diff)<0){ settings.diff=1; fix=true; }
   if(num(settings.evacTime,-1)!==settings.evacTime||settings.evacTime<5||settings.evacTime>20){ settings.evacTime=10; fix=true; }
-  if(typeof settings.muteStart!=='boolean'){ settings.muteStart=false; fix=true; }
-  if(typeof settings.aimFire!=='boolean'){ settings.aimFire=false; fix=true; }
-  if(typeof settings.aimAssist!=='boolean'){ settings.aimAssist=true; fix=true; }
+  if(typeof settings.alertSnd!=='boolean'){ settings.alertSnd=true; fix=true; }
+  if(typeof settings.aimFire!=='boolean'){ settings.aimFire=true; fix=true; }
+  if(typeof settings.aimAssist!=='boolean'){ settings.aimAssist=false; fix=true; }
   if(settings.seedSave!==null&&(typeof settings.seedSave!=='object'||typeof settings.seedSave.seed!=='number'||typeof settings.seedSave.mode!=='string')){ settings.seedSave=null; fix=true; }
+  if(!settings.v33mig){
+    settings.v33mig=1;
+    settings.vis='std';
+    settings.alertSnd=true;
+    settings.engineOn=true;
+    fix=true;
+  }
+  if(!settings.aimFireMig){ settings.aimFire=true; settings.aimFireMig=1; fix=true; }
   if(fix){ saveLS('imb_set',settings); }
 })();
 saveLS('imb_gold',gold); saveLS('imb_own',owned); saveLS('imb_eq',equip);
@@ -623,11 +633,6 @@ function diffName(){ return hardMode()?'困难·猎杀':'标准·追踪'; }
 function visLv(){ return settings.vis==='full'?2:(settings.vis==='min'?0:1); }
 function scentLifeNow(){ return hardMode()?9999:(settings.scentLife||CONFIG.SCENT_DEF); }
 function evacNeed(){ return settings.evacTime||10; }
-function heliCostNow(){
-  var c=settings.heliCost;
-  if(PSTAT.perk==='pilot'){ c=Math.max(0.5,c-0.5); }
-  return c;
-}
 function heliFuelNow(){
   return PSTAT.heli.fuel+(PSTAT.perk==='pilot'?3:0);
 }
@@ -736,7 +741,6 @@ var Sound={
   whoming:function(){ this.beep(480,0.06,'triangle',0.055,150); },
   bounce:function(){ this.beep(1150,0.03,'triangle',0.042,240); this.beep(1600,0.032,'sine',0.026,-360); },
   clang:function(){ if(this.gate('cl',70)){ this.beep(660,0.04,'triangle',0.05,-320); this.noise(0.03,0.032,3200,800); } },
-  clank:function(){ },
   boom:function(){ if(this.gate('bm',70)){ this.beep(210,0.13,'sawtooth',0.07,-140); this.beep(85,0.18,'sine',0.10,-30); this.noise(0.26,0.13,800,45); } },
   thump:function(){ this.beep(135,0.11,'sine',0.08,-45); this.noise(0.07,0.04,520,130); },
   hurt:function(){ this.beep(150,0.2,'sawtooth',0.09,-80); this.beep(62,0.18,'sine',0.11,-22); this.noise(0.08,0.055,800,220); },
@@ -747,44 +751,62 @@ var Sound={
     this.noise(0.035+k*0.028,0.032+k*0.05,1300,220);
   },
   confirm:function(){ if(this.gate('cf',60)){ this.beep(900,0.035,'square',0.045,260); } },
-  sniff:function(){ if(this.gate('sn',450)){ this.beep(680,0.06,'triangle',0.028,-140); this.beep(460,0.07,'triangle',0.022,-100); } },
-  heartbeat:function(){
-    if(!this.enabled||!this.ctx){ return; }
-    try{
-      var T=this.ctx.currentTime, AC=this.ctx;
-      var b1=AC.createOscillator(), g1=AC.createGain();
-      b1.type='sine'; b1.frequency.value=64;
-      g1.gain.setValueAtTime(0.08,T); g1.gain.exponentialRampToValueAtTime(0.001,T+0.14);
-      b1.connect(g1); g1.connect(AC.destination); b1.start(T); b1.stop(T+0.16);
-      var b2=AC.createOscillator(), g2=AC.createGain();
-      b2.type='sine'; b2.frequency.value=57;
-      g2.gain.setValueAtTime(0.0001,T+0.15); g2.gain.linearRampToValueAtTime(0.055,T+0.19); g2.gain.exponentialRampToValueAtTime(0.0001,T+0.34);
-      b2.connect(g2); g2.connect(AC.destination); b2.start(T+0.15); b2.stop(T+0.36);
-    }catch(e6){}
-  },
   fizzle:function(){ if(this.gate('fz',150)){ this.beep(340,0.07,'sine',0.038,-180); } },
   heal:function(){ this.beep(700,0.11,'triangle',0.075,240); },
   pickup:function(){ this.beep(560,0.09,'triangle',0.08,320); this.beep(820,0.13,'triangle',0.06,300); },
-  alert:function(){ this.beep(760,0.07,'square',0.05,280); },
-  radio:function(){ this.beep(880,0.05,'square',0.05,0); this.beep(780,0.05,'square',0.045,0); this.beep(880,0.05,'square',0.05,0); },
-  siren:function(){ this.beep(640,0.18,'square',0.07,0); this.beep(470,0.24,'square',0.055,0); },
-  threat:function(){ this.beep(210,0.24,'sawtooth',0.07,-45); this.beep(155,0.34,'sawtooth',0.06,-35); this.noise(0.14,0.028,420,110); },
-  bossroar:function(){ this.beep(95,0.5,'sawtooth',0.11,-55); this.beep(145,0.42,'square',0.07,-90); this.noise(0.45,0.11,450,60); },
-  lose:function(){ this.beep(260,0.42,'sawtooth',0.10,-180); this.beep(160,0.7,'sine',0.11,-120); this.noise(0.4,0.06,550,60); },
+  empty:function(){ this.beep(180,0.04,'square',0.045,-70); },
+  unstuck:function(){ this.beep(440,0.06,'triangle',0.07,320); this.beep(740,0.09,'triangle',0.06,320); },
   land:function(){ this.beep(540,0.13,'triangle',0.07,-280); this.noise(0.09,0.06,850,170); },
   heli:function(){ this.beep(320,0.2,'sawtooth',0.06,100); this.beep(225,0.24,'sawtooth',0.05,80); },
-  blade:function(){ this.beep(82,0.045,'sine',0.028,-9); },
   supply:function(){ if(this.gate('sp',90)){ this.beep(660,0.08,'triangle',0.07,200); this.beep(900,0.1,'triangle',0.06,140); } },
   med:function(){ if(this.gate('md',90)){ this.beep(560,0.09,'sine',0.08,280); this.beep(740,0.12,'sine',0.065,220); } },
   airdrop:function(){ this.beep(350,0.15,'triangle',0.07,140); this.beep(510,0.18,'triangle',0.06,180); },
-  empty:function(){ this.beep(180,0.04,'square',0.045,-70); },
-  unstuck:function(){ this.beep(440,0.06,'triangle',0.07,320); this.beep(740,0.09,'triangle',0.06,320); },
   win:function(){
     var self=this;
     [523,659,784,1047].forEach(function(f,i){
       setTimeout(function(){ try{ self.beep(f,0.13,'triangle',0.09); }catch(e){} },i*110);
     });
-  }
+  },
+  lose:function(){ this.beep(260,0.42,'sawtooth',0.10,-180); this.beep(160,0.7,'sine',0.11,-120); this.noise(0.4,0.06,550,60); },
+  alert:function(){ if(settings.alertSnd&&this.gate('al',150)){ this.beep(760,0.06,'square',0.045,280); } },
+  radio:function(){ if(settings.alertSnd&&this.gate('rd',400)){ this.beep(880,0.045,'square',0.04,0); this.beep(780,0.045,'square',0.035,0); this.beep(880,0.045,'square',0.04,0); } },
+  siren:function(){
+    if(!settings.alertSnd||!this.enabled||!this.ctx){ return; }
+    if(!this.gate('si',900)){ return; }
+    try{
+      var AC=this.ctx, T=AC.currentTime;
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sawtooth';
+      o.frequency.setValueAtTime(560,T);
+      o.frequency.linearRampToValueAtTime(900,T+0.5);
+      o.frequency.linearRampToValueAtTime(560,T+1.0);
+      g.gain.setValueAtTime(0.032,T);
+      g.gain.setValueAtTime(0.032,T+0.95);
+      g.gain.exponentialRampToValueAtTime(0.0001,T+1.08);
+      o.connect(g); g.connect(AC.destination);
+      o.start(T); o.stop(T+1.1);
+    }catch(e){}
+  },
+  threat:function(){ if(settings.alertSnd&&this.gate('th',700)){ this.beep(200,0.16,'sawtooth',0.055,-35); } },
+  bossroar:function(){ if(settings.alertSnd){ this.beep(95,0.4,'sawtooth',0.10,-50); this.beep(145,0.32,'square',0.06,-85); this.noise(0.35,0.09,450,60); } },
+  sniff:function(){ if(settings.alertSnd&&this.gate('sn',600)){ this.beep(680,0.05,'triangle',0.02,-120); } },
+  heartbeat:function(){ if(settings.alertSnd&&this.gate('hb',260)){ this.beep(64,0.12,'sine',0.045,-6); } },
+  blade:function(){
+    if(!settings.engineOn||!this.enabled||!this.ctx){ return; }
+    if(!this.gate('bl',120)){ return; }
+    try{
+      var AC=this.ctx, T=AC.currentTime;
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sawtooth';
+      o.frequency.setValueAtTime(88,T);
+      o.frequency.exponentialRampToValueAtTime(66,T+0.15);
+      g.gain.setValueAtTime(0.026,T);
+      g.gain.exponentialRampToValueAtTime(0.0001,T+0.16);
+      o.connect(g); g.connect(AC.destination);
+      o.start(T); o.stop(T+0.18);
+    }catch(e){}
+  },
+  clank:function(){ }
 };
 var ENG_TONE={std:1.0,mg:1.15,medium:0.95,cheetah:1.35,bastion:0.8,arty:0.85,titan:0.66};
 var ENG={
@@ -852,6 +874,7 @@ var allies=[], ALLY_CFG={COUNT:2,HP:6,SPEED:215,FIRE_CD:0.55,ENGAGE:520,HOLD:250
 var levelN=1, lvCfg=null, customMode=null;
 var elapsed=0, score=0, scoreDisp=0, kills=0, killStreak=0, runGold=0, goldPulse=0;
 var hp=5, ammo=CONFIG.AMMO_START, apAmmo=CONFIG.AP_START, shieldHits=0;
+var heliUsed=false;
 var animTime=0, shake=0, redFlash=0, greenFlash=0, spottedFlash=0, hitDirT=0, hitDirAng=0;
 var startBanner=0, threatBanner=0, tutBanner=0, bossBanner=0, bossIntro=0, finalBanner=0;
 var lastThreat=1, overT=0, overShown=false;
@@ -871,13 +894,14 @@ var touchMode=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 var lastMove=[0,0], EUID=0, playSeed=1, stuckT=0, lastPX=0, lastPY=0;
 var lastSeed=1, lastSeedMode='endless', lastSeedLevel=1, exitExempt=null;
 var tutorialActive=false, tutStep=0, tutMoved=0, tutShots=0, tutKills=0, tutTimer=0;
-var hitMarkT=0, hitKill=false, slowT=0, heartT=0;
+var hitMarkT=0, hitKill=false, slowT=0, heartT=0, sirenT=0;
 var scentTrail=[], lastScentX=0, lastScentY=0, huntT=0;
 var player={x:CELL/2,y:CELL/2,r:CONFIG.P_R,hull:-Math.PI/2,turret:-Math.PI/2,inv:0,cool:0,coolMax:CONFIG.CD,muzzle:0,recoil:0,track:0,exT:0,vehicle:'tank',fuel:0,spd:0,sway:0};
 var cam={x:CELL/2,y:CELL/2};
 var mouse={x:W/2,y:H/2,inside:false,down:false};
-var sticks={move:null,aim:null}, keys={}, btnTouches={}, btnPressed={};
+var sticks={move:null,aim:null}, keys={}, btnTouches={}, btnPressed={}, btnCenters={};
 var Perf={t:0,frames:0,fps:60,q:1};
+var RDT=1/60;
 function EQ(){ return settings.fx==='low'?0.45:(settings.fx==='high'?1:Perf.q); }
 function threat(){ return 1+Math.floor(elapsed/30); }
 function effThreat(){ return mode==='level'?levelN:threat(); }
@@ -1778,7 +1802,6 @@ function tryRadar(){
   radarT=CONFIG.RADAR_TIME;
   radarCd=CONFIG.RADAR_CD;
   rings.push(mkRing(player.x,player.y,10,860,1,'rgba(111,168,197,'));
-  Sound.radio();
   toast('战术雷达:敌方位置暴露 '+CONFIG.RADAR_TIME+' 秒');
 }
 function drawRadar(){
@@ -1870,7 +1893,7 @@ function trySpawnEnemy(){
     if(!gameWall(cx,cy-1)){ open++; }
     if(open<2){ continue; }
     enemies.push(makeEnemy(pickType(effThreat()),x,y));
-    if(!LOWSPEC){ rings.push(mkRing(x,y,4,42,0.5,'rgba(217,100,74,')); }
+    rings.push(mkRing(x,y,4,42,0.5,'rgba(217,100,74,'));
     return true;
   }
   return false;
@@ -2506,7 +2529,7 @@ function boomAoE(x,y,lvl){
 }
 function updateBullets(dt){
   var sub=CONFIG.SUB, sdt=dt/sub;
-  var wantTrail=visLv()>=2&&!LOWSPEC;
+  var wantTrail=visLv()>=2;
   for(var bi=0;bi<bullets.length;bi++){
     var b=bullets[bi];
     if(b.dead){ continue; }
@@ -2656,7 +2679,7 @@ function damageEnemy(e,b){
     e.hpT=3;
     hitFeel(e.x,e.y,1.5+(b.dmg||1)*1.1,(b.dmg||1)>=2);
     Sound.clang();
-    if(b.fromPlayer){ hitMarkT=0.15; hitKill=false; slowT=Math.max(slowT,0.05); }
+    if(b.fromPlayer){ hitMarkT=0.15; hitKill=false; }
   }
 }
 function hitFeel(x,y,strength,big){
@@ -2790,13 +2813,14 @@ function getMoveVec(){
   if(l>1){ mx/=l; my/=l; }
   return [mx,my];
 }
+/* 炮塔 = 输入绝对跟随, 绝不回正, 无任何吸附 */
 function updateAimFire(dt){
-  var us=uiScale();
   var aim=null, firing=false;
   var st=sticks.aim;
   if(st){
     var dx=st.x-st.bx, dy=st.y-st.by;
-    if(Math.sqrt(dx*dx+dy*dy)>CONFIG.DEAD*us){
+    var len2=dx*dx+dy*dy;
+    if(len2>4){
       aim=Math.atan2(dy,dx);
       if(settings.aimFire){ firing=true; }
     }
@@ -2805,29 +2829,8 @@ function updateAimFire(dt){
     aim=Math.atan2(wy-player.y,wx-player.x);
     firing=mouse.down;
   }
-  if(aim===null&&(lastMove[0]||lastMove[1])){ aim=Math.atan2(lastMove[1],lastMove[0]); }
   if(aim!==null){
-    player.turret=turnToward(player.turret,aim,CONFIG.TURRET_SPD*dt);
-  }
-  if(firing&&settings.aimAssist&&state==='playing'&&enemies.length){
-    var ta0=player.turret, bestA=null, bs=1e18;
-    for(var i=0;i<enemies.length;i++){
-      var e=enemies[i];
-      if(e.dead){ continue; }
-      var edx=e.x-player.x, edy=e.y-player.y;
-      var dd=Math.sqrt(edx*edx+edy*edy);
-      if(dd>540||dd<24){ continue; }
-      var ang=Math.atan2(edy,edx);
-      var diffA=Math.abs(((ang-ta0+Math.PI*3)%TAU)-Math.PI);
-      if(diffA>0.42){ continue; }
-      if(!losClear(player.x,player.y,e.x,e.y)){ continue; }
-      var sc=diffA*520+dd*0.35;
-      if(sc<bs){ bs=sc; bestA=ang; }
-    }
-    if(bestA!==null){
-      var dOff=((bestA-ta0+Math.PI*3)%TAU)-Math.PI;
-      if(Math.abs(dOff)<0.35){ player.turret=ta0+clamp(dOff*0.10,-0.025,0.025); }
-    }
+    player.turret=turnToward(player.turret,aim,CONFIG.TURRET_SPD*RDT);
   }
   if(keys.Space){ firing=true; }
   if(btnPressed.fire){ firing=true; }
@@ -2842,7 +2845,7 @@ function getTouchButtons(){
   var wy=hy-2*hr-12*s;
   return [
     {x:fx,y:fy,r:fr,act:'fire',big:true},
-    {x:fx,y:hy,r:hr,act:'heli',label:'◈',sub:heliCostNow()+'❤'},
+    {x:fx,y:hy,r:hr,act:'heli',label:'◈',sub:heliUsed?'已用':'可飞'},
     {x:fx,y:wy,r:hr,act:'weapon',label:wd.icon,sub:'切换'},
     {x:fx-58*s,y:hy,r:hr,act:'radar',label:'◉',sub:(radarCd>0?Math.ceil(radarCd)+'s':'雷达')}
   ];
@@ -2860,7 +2863,7 @@ function hitTouchButton(px,py){
 function updatePlayer(dt){
   if(!isFinite(player.x)||!isFinite(player.y)){ player.x=CELL/2; player.y=CELL/2; stuckT=0; }
   player.inv=Math.max(0,player.inv-dt);
-  player.cool=Math.max(0,player.cool-dt);
+  player.cool=Math.max(0,player.cool-RDT);
   player.muzzle=Math.max(0,player.muzzle-dt);
   player.recoil=Math.max(0,player.recoil-dt*6);
   var mv=getMoveVec();
@@ -2936,10 +2939,13 @@ function updatePlayer(dt){
       var embed=hit?(player.r-Math.sqrt(hit.d2)):0;
       if(embed>player.r*0.3&&stuckT>CONFIG.STUCK_WALL){ unstuckPlayer(); stuckT=0; }
       else if(stuckT>CONFIG.STUCK_CROWD){
+        var nearR=player.r*2.5;
         var near=0;
         for(var i=0;i<enemies.length;i++){
           var en=enemies[i];
-          if(!en.dead&&Math.sqrt((en.x-player.x)*(en.x-player.x)+(en.y-player.y)*(en.y-player.y))<player.r*2.5){ near++; }
+          if(en.dead){ continue; }
+          var ndx=en.x-player.x, ndy=en.y-player.y;
+          if(ndx*ndx+ndy*ndy<nearR*nearR){ near++; }
         }
         if(near>=2){ unstuckPlayer(); stuckT=0; }
         else{ stuckT=CONFIG.STUCK_CROWD*0.5; }
@@ -2958,25 +2964,25 @@ function updatePlayer(dt){
   }
   updateAimFire(dt);
 }
+/* 直升机不扣血, 每局一次 */
 function tryHeli(){
   if(state!=='playing'||paused){ return; }
   if(player.vehicle==='heli'){ toast('已在飞行中'); return; }
+  if(heliUsed){
+    toast('本局飞行已用完,下一局恢复');
+    Sound.fizzle();
+    return;
+  }
   if(exitPos&&Math.sqrt((player.x-exitPos.x)*(player.x-exitPos.x)+(player.y-exitPos.y)*(player.y-exitPos.y))<CONFIG.EXIT_ZONE){
     toast('已在撤离点,坚守登机即可');
     return;
   }
-  var cost=heliCostNow();
-  if(hp<=cost){
-    floats.push({x:player.x,y:player.y-30,text:'需 '+cost+'❤ 以上',color:'#d9634a',big:false,life:1});
-    Sound.fizzle();
-    return;
-  }
-  hp-=cost; redFlash=0.3;
+  heliUsed=true;
   player.vehicle='heli'; player.fuel=heliFuelNow();
   player.inv=Math.max(player.inv,player.fuel+0.2);
   spawnLock=player.fuel+CONFIG.HELI_LOCK;
   greenFlash=0.4;
-  floats.push({x:player.x,y:player.y-34,text:'◈ '+Math.ceil(player.fuel)+' 秒战术飞行(空中不留印记)',color:'#8ab89a',big:true,life:1.6});
+  floats.push({x:player.x,y:player.y-34,text:'◈ '+Math.ceil(player.fuel)+' 秒战术飞行(每局1次,空中不留印记)',color:'#8ab89a',big:true,life:1.6});
   spawnSparks(player.x,player.y,16,'#8ab89a',170);
   rings.push(mkRing(player.x,player.y,6,64,0.5,'rgba(138,184,154,'));
   shake=Math.max(shake,4);
@@ -3000,7 +3006,7 @@ function landPlayer(){
   player.inv=Math.max(player.inv,1.2);
   spawnSparks(player.x,player.y,10,'#8fa8c5',110);
   rings.push(mkRing(player.x,player.y,4,34,0.4,'rgba(138,168,197,'));
-  floats.push({x:player.x,y:player.y-26,text:'着陆',color:'#6fa8c5',big:false,life:1});
+  floats.push({x:player.x,y:player.y-26,text:'着陆(本局飞行已用完)',color:'#6fa8c5',big:false,life:1});
   Sound.land();
 }
 
@@ -3173,7 +3179,7 @@ function farFromPickups(x,y,minD){
   }
   for(var j=0;j<boxes.length;j++){
     var dx4=x-boxes[j].x, dy4=y-boxes[j].y;
-    if(dx4*dx4+dy4*dy2<m2){ return false; }
+    if(dx4*dx4+dy4*dy4<m2){ return false; }
   }
   return true;
 }
@@ -3410,7 +3416,7 @@ function update(dt){
   casings.length=casW;
   var casCap=LOWSPEC?15:40;
   if(casings.length>casCap){ casings.splice(0,casings.length-casCap); }
-  shake*=Math.exp(-7*dt);
+  shake*=Math.exp(-7*RDT);
   redFlash=Math.max(0,redFlash-dt*1.4);
   scoreDisp+=(score-scoreDisp)*Math.min(1,dt*10);
   if(Math.abs(score-scoreDisp)<0.5){ scoreDisp=score; }
@@ -3421,6 +3427,14 @@ function update(dt){
     if(hp<=2&&hp>0){
       heartT-=dt;
       if(heartT<=0){ heartT=(hp===1?0.5:0.92); Sound.heartbeat(); }
+    }
+    if(finalStand){
+      sirenT-=dt;
+      if(sirenT<=0){ sirenT=1.12; Sound.siren(); }
+    }
+    if(player.vehicle==='heli'){
+      bladeT-=dt;
+      if(bladeT<=0){ bladeT=0.16; Sound.blade(); }
     }
     updatePlayer(dt);
     updateEnemies(dt);
@@ -3480,9 +3494,6 @@ function update(dt){
       if(wx*2<=W){ cam.x=0; } else{ cam.x=clamp(cam.x,-wx+W/2,wx-W/2); }
       if(wy*2<=H){ cam.y=0; } else{ cam.y=clamp(cam.y,-wy+H/2,wy-H/2); }
     }
-    var heliN=0, hi2;
-    for(hi2=0;hi2<enemies.length;hi2++){ if(!enemies[hi2].dead&&enemies[hi2].type==='heli') heliN++; }
-    if(heliN>0){ bladeT-=dt; if(bladeT<=0){ bladeT=0.13; Sound.blade(); } }
   }else if(state==='extracted'){
     extractAnim+=dt;
     updateBullets(dt);
@@ -3581,15 +3592,14 @@ function enemyConePts(e){
 }
 function drawCones(camL,camT,vw,vh){
   var vl2=visLv();
-  if(vl2===0||LOWSPEC){ return; }
+  if(vl2===0){ return; }
   for(var i=0;i<enemies.length;i++){
     var e=enemies[i];
     if(e.dead){ continue; }
-    if(vl2===1&&e.state==='patrol'){ continue; }
     if(e.x<camL-460||e.x>camL+vw+460||e.y<camT-460||e.y>camT+vh+460){ continue; }
     var pts=enemyConePts(e);
     var col=e.state==='chase'?'217,100,74':(e.state==='track'?'111,197,176':(e.state==='search'?'217,164,65':'111,168,197'));
-    var alpha=e.state==='chase'?0.15:(e.state==='track'?0.13:(e.state==='search'?0.12:0.07));
+    var alpha=e.state==='chase'?0.15:(e.state==='track'?0.13:(e.state==='search'?0.12:0.10));
     ctx.beginPath();
     ctx.moveTo(e.x,e.y);
     for(var k=0;k<pts.length;k+=2){ ctx.lineTo(pts[k],pts[k+1]); }
@@ -3967,7 +3977,7 @@ function drawBulletBody(b,s){
   ctx.restore();
 }
 function drawBullets(){
-  var wantTrail=visLv()>=2&&!LOWSPEC;
+  var wantTrail=visLv()>=2;
   for(var bi=0;bi<bullets.length;bi++){
     var b=bullets[bi];
     if(b.dead){ continue; }
@@ -4411,8 +4421,8 @@ function drawAmmoHUD(){
     ctx.fillStyle='#8ab89a';
     ctx.fillText('◈ 飞行中·不留印记',150,y+18);
   }else{
-    ctx.fillStyle=hp>heliCostNow()?'#8ab89a':'#7a5a56';
-    ctx.fillText('◈ '+(touchMode?'按钮':'F')+' · '+heliCostNow()+'❤',150,y+18);
+    ctx.fillStyle=heliUsed?'#7a5a56':'#8ab89a';
+    ctx.fillText('◈ '+(touchMode?'按钮':'F')+' · '+(heliUsed?'已用完':'可用'),150,y+18);
   }
   if(!touchMode&&radarT<=0&&radarCd<=0){
     ctx.fillStyle='#5a7a8a';
@@ -4465,7 +4475,7 @@ function drawTouchButtons(){
     if(b.act==='fire'){ ok=true; }
     else if(b.act==='weapon'){ ok=ownedWeapons.length>1; }
     else if(b.act==='radar'){ ok=(radarCd<=0); }
-    else{ ok=(hp>heliCostNow()&&player.vehicle!=='heli'); }
+    else{ ok=(!heliUsed&&player.vehicle!=='heli'); }
     var pressed=!!btnPressed[b.act];
     ctx.save();
     ctx.globalAlpha=ok?(pressed?1:0.9):0.35;
@@ -4786,6 +4796,7 @@ function showPause(){
     +'<div class="stat-line"><span>'+curTankDef.name+'</span><b style="font-size:11px">'+PSTAT.perkTxt+'</b></div>'
     +'<div class="stat-line"><span>弹药(普通/穿甲)</span><b>'+ammo+'/'+PSTAT.ammoMax+' / AP'+apAmmo+'</b></div>'
     +'<div class="stat-line"><span>战术雷达</span><b>'+(radarCd>0?Math.ceil(radarCd)+'s 后可用':'就绪')+'</b></div>'
+    +'<div class="stat-line"><span>战术飞行</span><b>'+(player.vehicle==='heli'?'飞行中':(heliUsed?'本局已用完':'可用(每局1次)'))+'</b></div>'
     +(missions.length?'<div class="stat-line"><span>任务</span><b style="font-size:11px">'+mStat+'</b></div>':'')
     +'<div class="col">'
     +'<button class="btn" data-act="resume">▶ 继续</button>'
@@ -4987,7 +4998,7 @@ document.getElementById('tab-tank').addEventListener('click',function(){ setShop
 document.getElementById('tab-heli').addEventListener('click',function(){ setShopTab('heli'); });
 document.getElementById('shopBack').addEventListener('click',function(){ Sound.init(); closeShop(); });
 
-var settingsFrom='lobby', settingsLiveT=0;
+var settingsFrom='lobby';
 function openSettings(from){
   settingsFrom=from||'lobby';
   hideUI();
@@ -5015,6 +5026,9 @@ function updateSettingsLabels(){
   document.getElementById('vis-full').classList.toggle('on',settings.vis==='full');
   document.getElementById('vis-std').classList.toggle('on',settings.vis==='std');
   document.getElementById('vis-min').classList.toggle('on',settings.vis==='min');
+  document.getElementById('vASnd').textContent=settings.alertSnd?'开':'关';
+  document.getElementById('asnd-off').classList.toggle('on',!settings.alertSnd);
+  document.getElementById('asnd-on').classList.toggle('on',!!settings.alertSnd);
   document.getElementById('vEng').textContent=settings.engineOn?'开':'关';
   document.getElementById('eng-off').classList.toggle('on',!settings.engineOn);
   document.getElementById('eng-on').classList.toggle('on',!!settings.engineOn);
@@ -5022,16 +5036,13 @@ function updateSettingsLabels(){
   document.getElementById('fx-auto').classList.toggle('on',settings.fx==='auto');
   document.getElementById('fx-high').classList.toggle('on',settings.fx==='high');
   document.getElementById('fx-low').classList.toggle('on',settings.fx==='low');
-  document.getElementById('vSpec').textContent=LOWSPEC?'本机已识别为低配:自动深度降载(可正常游玩)':'本机为标准性能:按画面繁简档运行';
+  document.getElementById('vSpec').textContent=LOWSPEC?'本机已识别为低配:性能自动降载,但视野锥照常显示':'本机为标准性能:按画面繁简档运行';
   document.getElementById('vAimFire').textContent=settings.aimFire?'开':'关';
   document.getElementById('aimfire-off').classList.toggle('on',!settings.aimFire);
   document.getElementById('aimfire-on').classList.toggle('on',!!settings.aimFire);
   document.getElementById('vAA').textContent=settings.aimAssist?'开':'关';
   document.getElementById('aa-off').classList.toggle('on',!settings.aimAssist);
   document.getElementById('aa-on').classList.toggle('on',!!settings.aimAssist);
-  document.getElementById('vHeli').textContent=settings.heliCost+'❤';
-  var hcBtns=document.querySelectorAll('[data-hc]');
-  for(var i=0;i<hcBtns.length;i++){ hcBtns[i].classList.toggle('on',+hcBtns[i].getAttribute('data-hc')===settings.heliCost); }
   document.getElementById('vScent').textContent=(settings.scentLife||CONFIG.SCENT_DEF)+'秒';
   document.getElementById('vSupply').textContent=settings.supplyCh.toFixed(1)+'秒';
   document.getElementById('vEvac').textContent=settings.evacTime+'秒';
@@ -5040,9 +5051,6 @@ function updateSettingsLabels(){
   for(var j=0;j<dfBtns.length;j++){ dfBtns[j].classList.toggle('on',+dfBtns[j].getAttribute('data-diff')===settings.diff); }
   var ss=settings.seedSave;
   document.getElementById('vSeed').textContent=ss?('固定 · '+modeName(ss.mode,ss.level)):'随机';
-  document.getElementById('vMute').textContent=settings.muteStart?'开':'关';
-  document.getElementById('mute-off').classList.toggle('on',!settings.muteStart);
-  document.getElementById('mute-on').classList.toggle('on',!!settings.muteStart);
   syncDiffBtns();
 }
 function syncDiffBtns(){
@@ -5083,6 +5091,8 @@ document.getElementById('sEvac').addEventListener('input',function(){
 document.getElementById('vis-full').addEventListener('click',function(){ settings.vis='full'; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
 document.getElementById('vis-std').addEventListener('click',function(){ settings.vis='std'; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
 document.getElementById('vis-min').addEventListener('click',function(){ settings.vis='min'; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
+document.getElementById('asnd-off').addEventListener('click',function(){ settings.alertSnd=false; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
+document.getElementById('asnd-on').addEventListener('click',function(){ settings.alertSnd=true; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); Sound.heal(); });
 document.getElementById('eng-off').addEventListener('click',function(){
   settings.engineOn=false; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init();
   ENG.stop();
@@ -5095,14 +5105,6 @@ document.getElementById('aimfire-off').addEventListener('click',function(){ sett
 document.getElementById('aimfire-on').addEventListener('click',function(){ settings.aimFire=true; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
 document.getElementById('aa-off').addEventListener('click',function(){ settings.aimAssist=false; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
 document.getElementById('aa-on').addEventListener('click',function(){ settings.aimAssist=true; updateSettingsLabels(); saveLS('imb_set',settings); Sound.init(); });
-var hcBtns2=document.querySelectorAll('[data-hc]');
-for(var hci=0;hci<hcBtns2.length;hci++){
-  hcBtns2[hci].addEventListener('click',function(){
-    Sound.init();
-    settings.heliCost=+this.getAttribute('data-hc');
-    updateSettingsLabels(); saveLS('imb_set',settings);
-  });
-}
 var dfBtns2=document.querySelectorAll('[data-diff]');
 for(var dfi=0;dfi<dfBtns2.length;dfi++){
   dfBtns2[dfi].addEventListener('click',function(){
@@ -5146,20 +5148,17 @@ document.getElementById('btnClearSeed').addEventListener('click',function(){
   Sound.heal();
   toast('已恢复随机地图');
 });
-document.getElementById('mute-off').addEventListener('click',function(){ settings.muteStart=false; Sound.enabled=true; syncSoundBtn(); updateSettingsLabels(); saveLS('imb_set',settings); });
-document.getElementById('mute-on').addEventListener('click',function(){ settings.muteStart=true; updateSettingsLabels(); saveLS('imb_set',settings); });
 function resetAllSettings(){
   settings.regionRate=SET_DEF.regionRate;
   settings.regionCap=SET_DEF.regionCap;
   settings.fx=SET_DEF.fx;
   settings.vis=SET_DEF.vis;
   settings.engineOn=SET_DEF.engineOn;
-  settings.heliCost=SET_DEF.heliCost;
   settings.supplyCh=SET_DEF.supplyCh;
   settings.diff=SET_DEF.diff;
   settings.evacTime=SET_DEF.evacTime;
   settings.scentLife=SET_DEF.scentLife;
-  settings.muteStart=SET_DEF.muteStart;
+  settings.alertSnd=SET_DEF.alertSnd;
   settings.aimFire=SET_DEF.aimFire;
   settings.aimAssist=SET_DEF.aimAssist;
   settings.seedSave=null;
@@ -5260,6 +5259,7 @@ document.getElementById('btn-restart').addEventListener('click',function(){
 document.getElementById('btn-sound').addEventListener('click',function(){
   Sound.init();
   Sound.enabled=!Sound.enabled;
+  saveLS('imb_snd2',Sound.enabled);
   syncSoundBtn();
   this.blur();
 });
@@ -5604,13 +5604,14 @@ function newGame(){
   crateDead={};
   wallCache={}; wallCacheN=0;
   crateCache={}; crateCacheN=0;
-  Sound.enabled=!settings.muteStart;
+  Sound.enabled=(loadLS('imb_snd2',true)!==false);
   syncSoundBtn();
   PSTAT=playerStats();
   curTankDef=findDef(TANK_DEFS,equip.tank);
   casings=[]; esmkT=0; stuckSweepT=0; bladeT=0;
-  hitMarkT=0; hitKill=false; slowT=0; heartT=0;
+  hitMarkT=0; hitKill=false; slowT=0; heartT=0; sirenT=0;
   scentTrail=[]; lastScentX=0; lastScentY=0; huntT=0;
+  heliUsed=false;
   ENG.start(ENG_TONE[equip.tank]||1);
   bullets=[]; enemies=[]; particles=[]; rings=[]; floats=[]; decals=[];
   trackMarks=[]; impactMarks=[]; trackT=0;
@@ -5644,6 +5645,7 @@ function newGame(){
   sticks.move=null; sticks.aim=null;
   for(var k2 in btnTouches){ delete btnTouches[k2]; }
   for(var k3 in btnPressed){ delete btnPressed[k3]; }
+  for(var k4 in btnCenters){ delete btnCenters[k4]; }
   var toastEl=document.getElementById('toast');
   if(toastEl){ toastEl.style.display='none'; clearTimeout(toast._t); }
   spawnExit();
@@ -5688,7 +5690,6 @@ function selectWeapon(id){
   Sound.heal();
 }
 
-/* ============ 输入:全窗口鼠标跟踪(修复"无法转视角") ============ */
 function anyOverlayOpen(){
   return uiEl.classList.contains('show')||shopEl.classList.contains('show')||settingsEl.classList.contains('show')||edOpen;
 }
@@ -5719,68 +5720,117 @@ canvas.addEventListener('wheel',function(e){
   e.preventDefault();
   if(state==='playing'&&!paused&&ownedWeapons.length>1){ cycleWeapon(e.deltaY>0?1:-1); }
 },{passive:false});
-canvas.addEventListener('touchstart',function(e){
-  e.preventDefault();
+/* ============ V34 触控系统: 整屏可触 + 右半屏任意滑动=转炮塔 ============ */
+function touchTargetBlocked(e){
+  var t=e.target;
+  while(t&&t!==document.body){
+    if(t.id==='bar'||t.id==='ui'||t.id==='shop'||t.id==='settings'||t.id==='lobby'||t.id==='editor'||t.id==='errbox'){ return true; }
+    t=t.parentNode;
+  }
+  return false;
+}
+window.addEventListener('touchstart',function(e){
+  if(touchTargetBlocked(e)){ return; }
+  if(edOpen){ return; }
   Sound.init();
   touchMode=true;
   mouse.inside=false; mouse.down=false;
-  var ct=e.changedTouches;
-  for(var ti=0;ti<ct.length;ti++){
-    var t=ct[ti];
-    var p=toXY(t.clientX,t.clientY);
-    var btnHit=false;
-    if(state==='playing'&&!paused){
-      var b=hitTouchButton(p[0],p[1]);
-      if(b){
-        btnTouches[t.identifier]=b.act;
-        btnPressed[b.act]=true;
-        btnHit=true;
-        if(b.act==='weapon'){ cycleWeapon(1); }
-        else if(b.act==='heli'){ tryHeli(); }
-        else if(b.act==='radar'){ tryRadar(); }
-      }
-    }
-    if(btnHit){ continue; }
-    if(p[0]<W/2&&!sticks.move){
-      sticks.move={id:t.identifier,bx:p[0],by:p[1],x:p[0],y:p[1]};
-    }else if(p[0]>=W/2&&!sticks.aim){
-      sticks.aim={id:t.identifier,bx:p[0],by:p[1],x:p[0],y:p[1]};
-    }
+  var playing=(state==='playing'&&!paused);
+  /* 自愈: 清理已不存在的触摸残留(修复瞄准杆卡死后炮塔永远无法转向) */
+  var alive={};
+  var ats=e.touches;
+  for(var q=0;q<ats.length;q++){ alive[ats[q].identifier]=1; }
+  if(sticks.move&&!alive[sticks.move.id]){ sticks.move=null; }
+  if(sticks.aim&&!alive[sticks.aim.id]){ sticks.aim=null; }
+  var staleBtn=false;
+  for(var bk in btnTouches){
+    if(!alive[bk]){ delete btnTouches[bk]; delete btnCenters[bk]; staleBtn=true; }
   }
-},{passive:false});
-canvas.addEventListener('touchmove',function(e){
+  if(staleBtn){
+    btnPressed={};
+    for(var bp in btnTouches){ btnPressed[btnTouches[bp]]=true; }
+  }
+  if(!playing){ return; }
   e.preventDefault();
   var ct=e.changedTouches;
   for(var ti=0;ti<ct.length;ti++){
-    var t=ct[ti];
-    if(btnTouches[t.identifier]!==undefined){ continue; }
+    var tch=ct[ti];
+    var p=toXY(tch.clientX,tch.clientY);
+    var b=hitTouchButton(clamp(p[0],0,W),clamp(p[1],0,H));
+    if(b){
+      btnTouches[tch.identifier]=b.act;
+      btnCenters[tch.identifier]={x:clamp(p[0],0,W),y:clamp(p[1],0,H)};
+      btnPressed[b.act]=true;
+      continue;
+    }
+    if(p[0]<W/2){
+      if(!sticks.move){ sticks.move={id:tch.identifier,bx:p[0],by:p[1],x:p[0],y:p[1]}; }
+      else if(!sticks.aim){ sticks.aim={id:tch.identifier,bx:p[0],by:p[1],x:p[0],y:p[1]}; }
+    }else{
+      if(!sticks.aim){ sticks.aim={id:tch.identifier,bx:p[0],by:p[1],x:p[0],y:p[1]}; }
+    }
+  }
+},{passive:false});
+window.addEventListener('touchmove',function(e){
+  if(touchTargetBlocked(e)){ return; }
+  if(edOpen||state!=='playing'||paused){ return; }
+  e.preventDefault();
+  var thr=14*uiScale(), thr2=thr*thr;
+  var ct=e.changedTouches;
+  for(var ti=0;ti<ct.length;ti++){
+    var tch=ct[ti];
+    var p=toXY(tch.clientX,tch.clientY);
+    var act=btnTouches[tch.identifier];
+    if(act!==undefined){
+      /* 从按钮上起手的手指: 拖出约14物理像素后变成瞄准(开火键保持开火) */
+      var cc=btnCenters[tch.identifier];
+      if(cc){
+        var fdx=p[0]-cc.x, fdy=p[1]-cc.y;
+        if(fdx*fdx+fdy*fdy>thr2&&!sticks.aim){
+          sticks.aim={id:tch.identifier,bx:cc.x,by:cc.y,x:p[0],y:p[1]};
+          if(act!=='fire'){
+            delete btnTouches[tch.identifier];
+            delete btnCenters[tch.identifier];
+            var still=false;
+            for(var k in btnTouches){ if(btnTouches[k]===act){ still=true; break; } }
+            if(!still){ delete btnPressed[act]; }
+          }
+        }
+      }
+      continue;
+    }
     for(var ki=0;ki<2;ki++){
       var key=ki===0?'move':'aim';
       var st=sticks[key];
-      if(st&&st.id===t.identifier){
-        var p=toXY(t.clientX,t.clientY);
-        st.x=p[0]; st.y=p[1];
-      }
+      if(st&&st.id===tch.identifier){ st.x=p[0]; st.y=p[1]; }
     }
   }
 },{passive:false});
 function endTouch(e){
   var ct=e.changedTouches;
   for(var ti=0;ti<ct.length;ti++){
-    var t=ct[ti];
-    var act=btnTouches[t.identifier];
+    var tch=ct[ti];
+    var act=btnTouches[tch.identifier];
     if(act!==undefined){
-      delete btnTouches[t.identifier];
+      delete btnTouches[tch.identifier];
+      delete btnCenters[tch.identifier];
       var still=false;
       for(var k in btnTouches){ if(btnTouches[k]===act){ still=true; break; } }
       if(!still){ delete btnPressed[act]; }
+      /* 武器/飞行/雷达 = 轻点松手才触发(拖动则已在move中转为瞄准) */
+      if(act==='weapon'){ cycleWeapon(1); }
+      else if(act==='heli'){ tryHeli(); }
+      else if(act==='radar'){ tryRadar(); }
     }
-    if(sticks.move&&sticks.move.id===t.identifier){ sticks.move=null; }
-    if(sticks.aim&&sticks.aim.id===t.identifier){ sticks.aim=null; }
+    if(sticks.move&&sticks.move.id===tch.identifier){ sticks.move=null; }
+    if(sticks.aim&&sticks.aim.id===tch.identifier){ sticks.aim=null; }
   }
 }
-canvas.addEventListener('touchend',function(e){ endTouch(e); },{passive:false});
-canvas.addEventListener('touchcancel',function(e){ endTouch(e); },{passive:false});
+window.addEventListener('touchend',function(e){
+  if(!touchTargetBlocked(e)&&state==='playing'&&!paused&&!edOpen){ e.preventDefault(); }
+  endTouch(e);
+},{passive:false});
+window.addEventListener('touchcancel',endTouch,{passive:false});
 window.addEventListener('keydown',function(e){
   if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight'){ e.preventDefault(); }
   keys[e.code]=true;
@@ -5839,7 +5889,7 @@ try{
   window.addEventListener('orientationchange',function(){ setTimeout(fitCanvas,120); });
   playSeed=(Math.random()*2147483647)|0;
   lastSeed=playSeed;
-  Sound.enabled=!settings.muteStart;
+  Sound.enabled=(loadLS('imb_snd2',true)!==false);
   syncSoundBtn();
   buildLobbyStats();
   syncSettingsUI();
@@ -5855,6 +5905,7 @@ function loop(now){
   lastT=now;
   var dt=Math.min(0.05,raw/1000);
   var dtReal=dt;
+  RDT=dtReal;
   if(slowT>0){ slowT-=dtReal; dt*=0.18; }
   Perf.frames++;
   if(Perf.t===0){ Perf.t=now; }
